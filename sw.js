@@ -3,7 +3,7 @@
      la copia en caché como respaldo si no hay conexión.
    - Iconos, fuentes e imágenes: caché primero, refrescando en segundo plano.
    - Recursos de otros orígenes (Google Fonts): se dejan pasar sin tocar. */
-const CACHE = "cacharreo-v1";
+const CACHE = "cacharreo-v2";
 const SHELL = [
   "./",
   "index.html",
