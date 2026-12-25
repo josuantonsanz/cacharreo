@@ -72,7 +72,7 @@ cv.onpointermove = e => {
 
 cv.onpointerup = cv.onpointercancel = e => {
   cl.up(e.pointerId);
-  buzz(12);   // gesto directo: garantiza la vibración de respuesta en Android
+  buzz(15);   // gesto directo: garantiza la vibración de respuesta en Android
   if (!finger || e.pointerId !== finger.id) return;
   finger = null;
   const m = M[mode][1];

@@ -32,7 +32,7 @@ function size() {
 /* vibración: la API solo existe en navegadores Chromium de Android, requiere
    haber tocado la pantalla y muchos motores ignoran pulsos demasiado cortos
    (6 ms no se nota en bastantes móviles), así que usamos ~18 ms. */
-function buzz(ms = 18) {
+function buzz(ms = 20) {
   try {
     if (navigator.vibrate) navigator.vibrate(ms);
   } catch (_) { /* sin vibración */ }
@@ -43,7 +43,7 @@ function tick(f = 300, len = .04, vol = .06) {
   const n = performance.now();
   if (n - lastTick < 25) return;
   lastTick = n;
-  buzz(18);
+  buzz(20);
   if (!sound) return;
   ac = ac || new (window.AudioContext || window.webkitAudioContext)();
   ac.resume();
