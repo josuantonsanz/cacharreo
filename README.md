@@ -25,27 +25,38 @@ Cada pestaña de la barra inferior es un juguete táctil independiente:
 Extras:
 
 - **Sonido y vibración** opcionales (botón ♪) generados con Web Audio y `navigator.vibrate`.
+- **Instalable como app** (PWA): manifiesto, iconos y service worker para añadirla a la pantalla de inicio en Android («Instalar aplicación») y en iPhone («Compartir → Añadir a pantalla de inicio»). Funciona también sin conexión.
+- **Favicon e iconos** con uno de los muñecos de la app.
 - **Tema claro/oscuro** automático según `prefers-color-scheme`.
-- **Pantalla completa táctil**: `touch-action: none`, `overscroll-behavior: none` y `safe-area-inset` para móviles con notch.
+- **Pantalla completa táctil**: `touch-action: none` y `overscroll-behavior: none`, con la barra de pestañas pegada al borde inferior del móvil.
 - **Portada** con el título y «toca para trastear».
 - **Sin dependencias** salvo la fuente Gochi Hand de Google Fonts.
 
 Pensado para usarse con el dedo en móviles y tablets, aunque funciona también con ratón en escritorio.
 
+### Nota sobre la vibración
+
+La vibración web (`navigator.vibrate`) solo funciona en navegadores Chromium de Android, después de tocar la pantalla y con la respuesta táctil del sistema activada. Firefox para Android eliminó la API en la versión 129 y Safari (iPhone/iPad) nunca la ha tenido, así que en iOS no hay vibración posible.
+
 ## Estructura
 
 ```
-index.html            Punto de entrada
-css/style.css         Estilos, tema claro/oscuro y layout
-js/core.js            Núcleo: canvas, colores, sonido, doodles y animación
-js/app.js             Registro de pestañas, eventos de puntero, portada y bucle
-js/toys/scroll.js     Pestaña 1 · scroll elástico
-js/toys/pages.js      Pestaña 2 · páginas en cuatro direcciones
-js/toys/wheel.js      Pestaña 3 · rueda con inercia
-js/toys/strings.js    Pestaña 4 · cuerdas con pasajeros
-js/toys/balls.js      Pestaña 5 · bolas que rebotan
-js/toys/panel.js      Pestaña 6 · cuadro de mandos
-CNAME                 Dominio personalizado para GitHub Pages
+index.html              Punto de entrada
+css/style.css           Estilos, tema claro/oscuro y layout
+js/core.js              Núcleo: canvas, colores, sonido, vibración, doodles y animación
+js/app.js               Registro de pestañas, eventos de puntero, portada, bucle y service worker
+js/toys/scroll.js       Pestaña 1 · scroll elástico
+js/toys/pages.js        Pestaña 2 · páginas en cuatro direcciones
+js/toys/wheel.js        Pestaña 3 · rueda con inercia
+js/toys/strings.js      Pestaña 4 · cuerdas con pasajeros
+js/toys/balls.js        Pestaña 5 · bolas que rebotan
+js/toys/panel.js        Pestaña 6 · cuadro de mandos
+manifest.webmanifest    Manifiesto de la PWA (nombre, iconos, standalone)
+sw.js                   Service worker: instalable y sin conexión
+favicon.ico             Favicon multi-tamaño
+icons/                  icon.svg, favicon.svg, icon-192.png, icon-512.png, apple-touch-icon.png
+tools/make-icons.mjs    Generador de los SVG de los iconos a partir del doodle
+CNAME                   Dominio personalizado para GitHub Pages
 ```
 
 Los scripts comparten un pequeño núcleo global (`W`, `H`, `g`, `ink`, `C`, `doodle`, `vida`, `tick`…). Cada juguete expone un objeto con `draw()` y, si procede, `down()` / `move()` / `up()`.
@@ -65,14 +76,6 @@ npx serve .
 # o
 python -m http.server 8080
 ```
-
-## Publicación (GitHub Pages + dominio propio)
-
-El repositorio se publica con GitHub Pages desde la rama `main` y la carpeta raíz.
-
-- El archivo `CNAME` contiene `cacharreo.glosasdeguardia.es`.
-- En el panel DNS del dominio, `cacharreo.glosasdeguardia.es` debe apuntar a `josuantonsanz.github.io` mediante un registro `CNAME` (o a las IP de GitHub Pages con registros `A`: `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`).
-- Activa **Enforce HTTPS** en *Settings → Pages* para forzar SSL.
 
 ## Licencia
 

@@ -72,6 +72,7 @@ cv.onpointermove = e => {
 
 cv.onpointerup = cv.onpointercancel = e => {
   cl.up(e.pointerId);
+  buzz(12);   // gesto directo: garantiza la vibración de respuesta en Android
   if (!finger || e.pointerId !== finger.id) return;
   finger = null;
   const m = M[mode][1];
@@ -124,3 +125,10 @@ function loop() {
 addEventListener('resize', size);
 size();
 loop();
+
+/* service worker: hace la app instalable y utilizable sin conexión */
+if ('serviceWorker' in navigator) {
+  addEventListener('load', () => {
+    navigator.serviceWorker.register('sw.js').catch(() => {});
+  });
+}

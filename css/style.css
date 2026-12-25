@@ -1,10 +1,10 @@
 :root{--bg:#eef2f6;--ink:#1c2745;--a:#ff5d73;--b:#2f6bff;--c:#ffb400;--d:#12a67c;color-scheme:light}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#141b30;--ink:#e8ecf7;color-scheme:dark}}
 :root[data-theme=dark]{--bg:#141b30;--ink:#e8ecf7;color-scheme:dark}
-:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none}
-body{background:var(--bg);color:var(--ink);font:20px 'Gochi Hand',cursive;display:flex;flex-direction:column;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
-canvas{flex:1;min-height:0;width:100%;touch-action:none}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;background:var(--bg)}
+body{color:var(--ink);font:20px 'Gochi Hand',cursive;display:flex;flex-direction:column;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+canvas{flex:1;min-height:0;width:100%;display:block;touch-action:none}
 nav{display:flex;gap:2px;padding:8px 4px}
 nav button{font-size:18px}
 button{flex:1;font:inherit;color:inherit;background:none;border:2px solid transparent;border-radius:45% 55% 50% 50%/55% 45% 55% 45%;padding:10px 0;touch-action:manipulation}
